@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* KoldPwr Brand Colors - Light High-Tech Industrial Theme */
+    --background: 0 0% 100%;  /* #FFFFFF */
+    --foreground: 0 0% 11%;  /* #1B1B1B Dark charcoal */
+    
+    --light-surface: 0 0% 97%;  /* #F8F8F8 */
+    --secondary-surface: 0 0% 95%;  /* #F2F2F2 */
+
+    --card: 0 0% 100%;  /* #FFFFFF */
+    --card-foreground: 0 0% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 11%;
+
+    /* Gold Accent - Primary brand color */
+    --primary: 43 51% 60%;  /* #D8B257 Gold */
+    --primary-foreground: 0 0% 100%;  /* White text on gold */
+    
+    /* Steel Blue Accent - Secondary */
+    --secondary: 207 54% 50%;  /* #4682B4 Steel Blue */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 95%;  /* #F2F2F2 */
+    --muted-foreground: 0 0% 24%;  /* #3C3C3C */
+
+    --accent: 43 51% 60%;  /* Gold */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 90% 67%;  /* #FF5C5C */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;  /* #E5E5E5 */
+    --input: 0 0% 100%;  /* #FFFFFF */
+    --ring: 207 54% 50%;  /* Steel Blue */
+
+    --radius: 0.75rem;
+    
+    /* Gradients - Light & Subtle */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(207 54% 97%) 100%);
+    --gradient-gold-cta: linear-gradient(135deg, hsl(43 51% 60%) 0%, hsl(43 51% 50%) 100%);
+    --gradient-light-blue: linear-gradient(180deg, hsl(207 54% 97%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(0 0% 97%) 0%, hsl(0 0% 100%) 100%);
+    
+    /* Shadows - Soft & Ambient */
+    --shadow-soft: 0 2px 8px hsla(0 0% 0% / 0.06);
+    --shadow-card: 0 4px 24px hsla(0 0% 0% / 0.08);
+    --shadow-elevated: 0 8px 32px hsla(0 0% 0% / 0.12);
+    --shadow-gold-hover: 0 4px 16px hsla(43 51% 60% / 0.2);
+    --shadow-blue-hover: 0 4px 16px hsla(207 54% 50% / 0.2);
+    
+    /* Transitions */
+    --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-quick: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 800;
+  }
+}
+
+/* Tricolor accent line for Indian identity */
+.tricolor-line {
+  height: 1.5px;
+  background: linear-gradient(to right, 
+    hsl(30 100% 60%) 0% 33%,
+    hsl(0 0% 100%) 33% 66%,
+    hsl(120 61% 50%) 66% 100%
+  );
+}
+
+/* Shimmer animation for CTAs */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 8s linear infinite;
+}
+
+/* Fade up animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out forwards;
+}
+
+/* Counter animation */
+@keyframes countUp {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-count-up {
+  animation: countUp 1s ease-out forwards;
+}
