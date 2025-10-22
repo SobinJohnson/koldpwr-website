@@ -64,11 +64,7 @@ const Index = () => {
       {/* Hero Section */}
       <section
         className="relative min-h-[80vh] mt-20 flex items-center justify-center overflow-hidden bg-background rounded-3xl"
-        style={{
-          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5)), url(${heroBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
+
       >
         <div className="container mx-auto px-8 max-w-screen-2xl z-10">
           <div className={`max-w-3xl transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"}`}>
